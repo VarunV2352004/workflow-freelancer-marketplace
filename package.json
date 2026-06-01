@@ -1,0 +1,44 @@
+{
+  "name": "freelancer-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack freelancer marketplace with auth, projects, proposals, milestones, chat, and admin tools.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace server dev\" \"yarn workspace client dev\"",
+    "lint": "yarn workspace server lint && yarn workspace client lint",
+    "lint:fix": "yarn workspace server lint:fix && yarn workspace client lint:fix",
+    "typecheck": "yarn workspace server typecheck && yarn workspace client typecheck",
+    "build": "yarn workspace server build && yarn workspace client build",
+    "test": "yarn workspace server test && yarn workspace client test",
+    "test:ci": "yarn workspace server test --ci && yarn workspace client test --ci",
+    "seed": "yarn workspace server seed",
+    "generate": "yarn workspace server prisma:generate",
+    "migrate": "yarn workspace server prisma:migrate",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@typescript-eslint/eslint-plugin": "^8.14.0",
+    "@typescript-eslint/parser": "^8.14.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.4.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,md,css,scss}": [
+      "prettier --write"
+    ]
+  }
+}

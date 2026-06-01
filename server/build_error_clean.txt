@@ -1,0 +1,7 @@
+src/controllers/reviewController.ts(21,51): error TS2339: Property 'errors' does not exist on type 'ZodError<{ projectId: string; rating: number; comment?: string | undefined; }>'.
+src/controllers/reviewController.ts(21,62): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/scripts/fixMessageRecipients.ts(28,34): error TS18047: 'project' is possibly 'null'.
+src/scripts/fixMessageRecipients.ts(30,34): error TS18047: 'project' is possibly 'null'.
+src/scripts/fixMessageRecipients.ts(31,41): error TS18047: 'project' is possibly 'null'.
+src/scripts/fixMessageRecipients.ts(33,34): error TS18047: 'project' is possibly 'null'.
+src/scripts/fixMessageRecipients.ts(36,34): error TS18047: 'project' is possibly 'null'.

@@ -1,0 +1,55 @@
+/* client/src/styles/ProjectList.css */
+
+.project-list-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.project-list-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.project-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.project-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.project-budget {
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.project-status {
+  font-weight: 600;
+  padding: 4px 10px;
+  display: inline-block;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.project-status.open { background: #e6ffe6; color: #1b7f1b; }
+.project-status['in-progress'] { background: #fff6e0; color: #dd9c00; }
+.project-status.completed { background: #e0f2ff; color: #0077cc; }

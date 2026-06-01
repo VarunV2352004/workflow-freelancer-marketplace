@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Freelancer Marketplace API
+  version: 1.0.0
+  description: REST API powering the freelancer marketplace platform.
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+      responses:
+        '201':
+          description: Created
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login with email/password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      responses:
+        '200':
+          description: Authenticated
+  /api/projects:
+    get:
+      tags: [Projects]
+      summary: List projects
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of projects
+    post:
+      tags: [Projects]
+      summary: Create a project (client only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+      responses:
+        '201':
+          description: Created
+  /api/proposals:
+    post:
+      tags: [Proposals]
+      summary: Submit a proposal
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalInput'
+      responses:
+        '201':
+          description: Created
+  /api/milestones/{id}/fund:
+    post:
+      tags: [Milestones]
+      summary: Fund a milestone
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Updated milestone
+  /api/messages/{projectId}:
+    get:
+      tags: [Chat]
+      summary: List messages for a project
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Messages
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterInput:
+      type: object
+      required: [email, password, role, firstName, lastName]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        role:
+          type: string
+          enum: [CLIENT, FREELANCER]
+        firstName:
+          type: string
+        lastName:
+          type: string
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    ProjectInput:
+      type: object
+      required: [title, description, budget]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        budget:
+          type: number
+        deadline:
+          type: string
+          format: date-time
+        tags:
+          type: array
+          items:
+            type: string
+        skillsRequired:
+          type: array
+          items:
+            type: string
+    ProposalInput:
+      type: object
+      required: [projectId, bidAmount, coverLetter]
+      properties:
+        projectId:
+          type: string
+          format: uuid
+        bidAmount:
+          type: number
+        coverLetter:
+          type: string
+

@@ -1,0 +1,36 @@
+{
+  "name": "freelancer-marketplace-server",
+  "version": "1.0.0",
+  "description": "Backend for Freelancer Marketplace (Express + MongoDB + Socket.IO)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "lint": "echo \"No linter configured\"",
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "keywords": [
+    "freelancer",
+    "marketplace",
+    "express",
+    "socket.io",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stomp/stompjs": "^7.1.1",
+    "axios": "^1.11.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.4",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

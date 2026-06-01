@@ -1,0 +1,116 @@
+/* client/src/styles/Proposals.css (append or replace relevant parts) */
+
+.proposals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proposal-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+}
+
+.proposal-left {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.proposal-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2ff, #e9f8ff);
+  color: #1f2937;
+  font-weight: 700;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.proposal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.proposal-rate {
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.proposal-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #6b7280;
+  max-width: 640px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.proposal-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 170px;
+}
+
+.resume-link {
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #2563eb;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.accept-btn, .reject-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.accept-btn {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid rgba(5,150,105,0.12);
+}
+
+.reject-btn {
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid rgba(185,28,28,0.08);
+}
+
+/* small responsive tweak */
+@media (max-width: 800px) {
+  .proposal-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .proposal-right {
+    align-items: flex-start;
+  }
+}

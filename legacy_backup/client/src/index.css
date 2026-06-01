@@ -1,0 +1,57 @@
+/* client/src/index.css */
+
+/* Tailwind directives (if Tailwind is configured) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fallback system styles (so things don't look raw HTML if tailwind isn't running) */
+:root {
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --radius: 10px;
+  --container: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body,#root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Basic container utility used by many components */
+.container {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Some small utility classes used if tailwind isn't loaded */
+.mx-auto { margin-left:auto; margin-right:auto; }
+.p-6 { padding: 1.5rem; }
+.bg-white { background: var(--card); }
+.rounded-lg { border-radius: var(--radius); }
+.shadow-md { box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+
+/* Navbar fallback */
+nav.navbar {
+  background: white;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* Simple link fallback */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }

@@ -1,0 +1,315 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT
+  FREELANCER
+  ADMIN
+}
+
+enum ProjectStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ProposalStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum MilestoneStatus {
+  PENDING
+  FUNDED
+  DELIVERED
+  APPROVED
+}
+
+enum TransactionType {
+  ESCROW_FUND
+  RELEASE
+  REFUND
+  PAYMENT
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  firstName   String
+  lastName    String
+  bio         String?
+  skills      String[] @default([])
+  portfolio   String[] @default([])
+  companyName String?
+  avatarUrl   String?
+  hourlyRate  Decimal? @db.Decimal(10, 2)
+  location    String?
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  role          Role
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  isBlocked     Boolean   @default(false)
+
+  profile       Profile?
+  projects      Project[]
+  proposals     Proposal[]
+  sentMessages  Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  assignedProjects Project[] @relation("AssignedProjects")
+  
+  transactions  Transaction[]
+  
+  reportedDisputes Dispute[] @relation("ReportedDisputes")
+  receivedDisputes Dispute[] @relation("ReceivedDisputes")
+  notifications Notification[]
+  savedProjects SavedProject[]
+  reviewsGiven  Review[] @relation("GivenReviews")
+  reviewsReceived Review[] @relation("ReceivedReviews")
+  
+  files         File[]
+  metrics       UserMetrics?
+  negotiations  Negotiation[]
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  clientId    String
+  client      User          @relation(fields: [clientId], references: [id])
+  assignedFreelancerId String?
+  assignedFreelancer User? @relation("AssignedProjects", fields: [assignedFreelancerId], references: [id])
+  title       String
+  description String
+  budget      Decimal
+  deadline    DateTime?
+  status      ProjectStatus @default(OPEN)
+  tags        String[]      @default([])
+  skillsRequired String[]   @default([])
+  attachments String[]      @default([])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  proposals   Proposal[]
+  milestones  Milestone[]
+  messages    Message[]
+  transactions Transaction[]
+  disputes    Dispute[]
+  savedBy     SavedProject[]
+  review      Review?
+  
+  files       File[]
+}
+
+// ... (Proposal, Milestone, Message, Transaction, Dispute models remain unchanged)
+
+model Review {
+  id           String   @id @default(uuid())
+  projectId    String   @unique
+  project      Project  @relation(fields: [projectId], references: [id])
+  reviewerId   String
+  reviewer     User     @relation("GivenReviews", fields: [reviewerId], references: [id])
+  revieweeId   String
+  reviewee     User     @relation("ReceivedReviews", fields: [revieweeId], references: [id])
+  rating       Int      // 1-5
+  comment      String?
+  createdAt    DateTime @default(now())
+}
+
+model Proposal {
+  id          String         @id @default(uuid())
+  projectId   String
+  project     Project        @relation(fields: [projectId], references: [id])
+  freelancerId String
+  freelancer  User           @relation(fields: [freelancerId], references: [id])
+  bidAmount   Decimal
+  coverLetter String
+  status      ProposalStatus @default(PENDING)
+  createdAt   DateTime       @default(now())
+  
+  files       File[]
+  negotiations Negotiation[]
+}
+
+model Milestone {
+  id          String          @id @default(uuid())
+  projectId   String
+  project     Project         @relation(fields: [projectId], references: [id])
+  title       String
+  description String
+  amount      Decimal
+  dueDate     DateTime?
+  status      MilestoneStatus @default(PENDING)
+  fundedAt    DateTime?
+  deliveredAt DateTime?
+  approvedAt  DateTime?
+  attachments String[]        @default([])
+  deliverableUrl String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  transactions Transaction[]
+  
+  files       File[]
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  senderId  String
+  sender    User     @relation("SentMessages", fields: [senderId], references: [id])
+  senderRole Role    @default(FREELANCER) // Defaulting to avoid migration issues, logic will overwrite
+  recipientId String?
+  recipient  User?    @relation("ReceivedMessages", fields: [recipientId], references: [id])
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id])
+  content   String
+  attachments String[] @default([])
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Transaction {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Decimal
+  type      TransactionType
+  status    TransactionStatus @default(PENDING)
+  milestoneId String?
+  milestone  Milestone? @relation(fields: [milestoneId], references: [id])
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+  reference  String?
+  metadata   Json?
+  createdAt DateTime @default(now())
+}
+
+model Dispute {
+  id          String        @id @default(uuid())
+  reporterId  String
+  reporter    User          @relation("ReportedDisputes", fields: [reporterId], references: [id])
+  reportedId  String?
+  reported    User?         @relation("ReceivedDisputes", fields: [reportedId], references: [id])
+  projectId   String?
+  project     Project?      @relation(fields: [projectId], references: [id])
+  reason      String
+  description String
+  status      DisputeStatus @default(OPEN)
+  resolution  String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum NotificationType {
+  MESSAGE
+  PROPOSAL
+  SYSTEM
+  PAYMENT
+  MILESTONE
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id])
+  type      NotificationType
+  content   String
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+}
+
+model SavedProject {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId])
+}
+
+model File {
+  id          String   @id @default(uuid())
+  url         String
+  name        String
+  mimeType    String
+  size        Int
+  ownerId     String
+  owner       User     @relation(fields: [ownerId], references: [id])
+  projectId   String?
+  project     Project? @relation(fields: [projectId], references: [id])
+  proposalId  String?
+  proposal    Proposal? @relation(fields: [proposalId], references: [id])
+  milestoneId String?
+  milestone   Milestone? @relation(fields: [milestoneId], references: [id])
+  accessRole  Role?    // CLIENT, FREELANCER, or null (public/shared)
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model UserMetrics {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id])
+  totalEarnings Decimal  @default(0)
+  totalSpend    Decimal  @default(0)
+  completedProjects Int  @default(0)
+  projectsPosted Int     @default(0)
+  hiresCount    Int      @default(0)
+  successScore  Int      @default(0) // 0-100
+  avgRating     Decimal  @default(0)
+  updatedAt     DateTime @updatedAt
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  type      String   // PROPOSAL_ACCEPTED, PROJECT_COMPLETED, etc.
+  userId    String
+  projectId String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+}
+
+enum NegotiationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  COUNTERED
+}
+
+model Negotiation {
+  id          String            @id @default(uuid())
+  proposalId  String
+  proposal    Proposal          @relation(fields: [proposalId], references: [id])
+  proposerId  String
+  proposer    User              @relation(fields: [proposerId], references: [id])
+  amount      Decimal
+  message     String?
+  status      NegotiationStatus @default(PENDING)
+  createdAt   DateTime          @default(now())
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+legacy_backup
+client/dist
+server/dist
+*.config.cjs
+*.config.js
+*.config.ts
+
